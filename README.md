@@ -2,21 +2,21 @@
 
 《Dread Hunger》玩家自发维护的 Windows 64 位联机助手。**永久免费**，遇到付费激活、开服或进房的要求，请勿付款。
 
-[**下载助手 ZIP**](https://github.com/wobushimouming/MingCrew/releases/download/v0.8/MingCrew-0.8-Windows-x64.zip)　·　[一分钟视频](https://mingcrew.cc.cd/#video)　·　[四页图文教程](https://github.com/wobushimouming/MingCrew/releases/download/v0.8/MingCrew-0.8-guide.pdf)　·　[官网](https://mingcrew.cc.cd/)　·　[校验值](https://github.com/wobushimouming/MingCrew/releases/download/v0.8/SHA256SUMS.txt)
+[**房主包 · 已含专服（531 MB）**](https://github.com/wobushimouming/MingCrew/releases/download/v0.8/MingCrew-0.8-Host-Windows-x64.zip)　·　[黄灯队友包（65 MB）](https://github.com/wobushimouming/MingCrew/releases/download/v0.8/MingCrew-0.8-Windows-x64.zip)　·　[一分钟视频](https://mingcrew.cc.cd/#video)　·　[四页图文教程](https://mingcrew.cc.cd/guide.pdf)　·　[官网](https://mingcrew.cc.cd/)　·　[校验值](https://github.com/wobushimouming/MingCrew/releases/download/v0.8/SHA256SUMS.txt)
 
-> 只下载上面的助手 ZIP。GitHub 自动生成的 **Source code** 压缩包只有说明文档。这里仅发布成品与教程，游戏和专服需另备。
+> 只选一个 ZIP，全部解压后再运行。GitHub 自动生成的 **Source code** 压缩包只有说明文档。两个包都不含游戏客户端。
 
 | 你来做什么 | 需要准备什么 | 从哪里开始 |
 | --- | --- | --- |
 | 参加绿灯房 | 兼容的游戏 | 直接开游戏，在地图桌搜船 |
 | 参加黄灯房 | 游戏 + 助手 | 解压后先双击「自动上船.cmd」 |
-| 自己开房 | 游戏 + 助手 + WindowsServer 专服 | 解压后双击 MingCrew.exe，点「一键自检」 |
+| 自己开房 | 游戏 + 房主包 | 解压后双击 MingCrew.exe，点「一键自检」 |
 
 ## 第一次联机
 
 - 右键 ZIP，点「全部解压」，进解压后的文件夹。请先准备好可正常登录的兼容游戏 1.2.4。
 
-- 本包不含游戏和专服，未做代码签名。遇到安全软件拦截请先停止，不要关闭防护。
+- 房主包已含专服，队友包只有助手和教程。助手未做代码签名。遇到安全软件拦截请先停止，不要关闭防护。
 
 ### 来玩朋友的房间
 
@@ -32,7 +32,7 @@
 
 ### 我来开房
 
-- 先单独准备兼容的 WindowsServer 专服目录，把它放在 MingCrew.exe 旁边，或用「更换目录」选中。
+- 下载房主包并全部解压。保留 MingCrew.exe 旁边的 WindowsServer 文件夹。首次启动房主游戏时，若弹窗就选择含 DreadHunger.exe 的原游戏目录。
 
 - 登录 Steam，关闭游戏。双击 MingCrew.exe → 我是房主 → 一键自检。首次创建游戏副本需约 17 GB。
 
@@ -51,10 +51,21 @@
 ## 卡在哪一步？
 
 - **搜不到船**　房主还得在游戏里发起公开远征。核对地图、语言和昵称。六位房号只填在助手里。
-- **找不到专服**　房主需要完整的 WindowsServer。仅有游戏客户端无法开服。队友可忽略此项。
+- **找不到专服**　检查下载文件名是否带 Host。完整解压后，在「一键自检」里点「手动指定目录」，选 WindowsServer。队友可忽略此项。
 - **有人留在港口**　先别反复点开始。记下两边灯号、人数、是否已直连，以及卡在大厅、港口还是牌桌。
 - **反馈**　可以在 [Issues](https://github.com/wobushimouming/MingCrew/issues) 留言。请遮住 IP、账号、房号和本机路径，不要上传原始日志或凭据。
 
+## 可选修复
+
+- 房主在开服前点「卡麦 / 索敌」，按需勾选「卡鬼修复」和「卡熊修复」。默认关闭。专服会在攀爬结束后尝试刷新附近失去目标的 AI 感知。实际效果待多人实测。
+- 「刷新游戏语音」只处理本机游戏副本。普通上船不用启动队友语音副本。
+
+## 文件来源与校验
+
+[房主包 SHA-256](https://github.com/wobushimouming/MingCrew/releases/download/v0.8/MingCrew-0.8-Host-Windows-x64.zip.sha256) · [队友包和教程校验值](https://github.com/wobushimouming/MingCrew/releases/download/v0.8/SHA256SUMS.txt)
+
+房主包中的 WindowsServer 来自第三方社区归档，未获官方来源验证。仅包含适配清单中的 24 个专服文件。ClamAV 1.5.5（病毒库 28223）扫描本次房主包解压内容未报毒，不能保证绝对安全。仅供有权使用的玩家自托管，请勿关闭防护。
+
 ## 测试说明
 
-本机单人已做进图测试。视频中的双人状态为演示，异地两人和八人稳定性待验证。助手可能临时映射 UDP 17781。可选规则会在本机专服加载 Frida，房主游戏副本使用 UE4SS。程序未签名，请勿关闭安全防护。第三方组件许可随包附带。
+本机单人已做进图测试。GitHub 旧附件里提到的另备专服步骤，下载房主包后即可跳过。视频中的双人状态为演示，异地两人和八人稳定性待验证。助手可能临时映射 UDP 17781。可选规则会在本机专服加载 Frida，房主游戏副本使用 UE4SS。程序未签名，请勿关闭安全防护。第三方组件许可随包附带。
